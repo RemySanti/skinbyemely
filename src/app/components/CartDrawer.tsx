@@ -4,6 +4,7 @@ import { X, Plus, Minus, ShoppingBag, Lock, Loader2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from './ui/button';
 import { cartService, Cart, CartItem } from '../services/cartService';
+import { trackBeginCheckout } from '../utils/analytics';
 import { stripeService } from '../services/stripeService';
 import { EASE_LUXURY } from '../utils/motion';
 import { toast } from 'sonner';
@@ -54,6 +55,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       const response = await stripeService.createCheckoutSession(cart.items);
       
       if (response.url) {
+        trackBeginCheckout(cart);
         window.location.href = response.url;
       } else {
         throw new Error("No checkout URL returned");

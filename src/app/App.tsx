@@ -28,28 +28,6 @@ const DesignSystem = lazy(() => import('./pages/DesignSystem'));
 const internal = (page: ReactNode) => <Suspense fallback={null}>{page}</Suspense>;
 
 function App() {
-  // Google Tag (gtag.js) - Google Ads AW-17772761578
-  useEffect(() => {
-    // Load gtag.js script
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17772761578';
-    document.head.appendChild(script);
-
-    // Initialize dataLayer and gtag
-    window.dataLayer = window.dataLayer || [];
-    function gtag(...args: any[]) {
-      (window as any).dataLayer.push(args);
-    }
-    gtag('js', new Date());
-    gtag('config', 'AW-17772761578');
-
-    return () => {
-      // Cleanup script on unmount
-      document.head.removeChild(script);
-    };
-  }, []);
-
   // Microsoft Clarity - Project ID: vtryr1sh4s
   useEffect(() => {
     (function(c: any, l: any, a: any, r: string, i: string) {

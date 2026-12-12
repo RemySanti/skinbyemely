@@ -3,9 +3,11 @@ import { Button } from '../components/ui/button';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cartService } from '../services/cartService';
+import { trackPurchase } from '../utils/analytics';
 
 export default function OrderSuccess() {
   useEffect(() => {
+    trackPurchase(cartService.getCart());
     // Clear the cart when landing on success page
     cartService.clearCart();
   }, []);

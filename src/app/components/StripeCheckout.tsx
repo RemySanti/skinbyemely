@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Loader2, Lock } from 'lucide-react';
 import { stripeService } from '../services/stripeService';
 import { cartService } from '../services/cartService';
+import { trackBeginCheckout, trackPurchase } from '../utils/analytics';
 import { checkoutConfigService, CheckoutConfig } from '../services/checkoutConfigService';
 import { toast } from 'sonner';
 
@@ -198,6 +199,7 @@ export function StripeCheckout({ onClose }: StripeCheckoutProps) {
 
         const { clientSecret } = await stripeService.createPaymentIntent(items);
         setClientSecret(clientSecret);
+        trackBeginCheckout(cart);
         setLoading(false);
       } catch (err: any) {
         console.error('Error initializing payment:', err);
@@ -281,6 +283,7 @@ export function StripeCheckout({ onClose }: StripeCheckoutProps) {
           amount={totalAmount}
           onSuccess={() => {
             // Clear the cart after successful payment
+            trackPurchase(cartService.getCart());
             cartService.clearCart();
             toast.success('Order Complete! Thank you for your purchase.');
             onClose();

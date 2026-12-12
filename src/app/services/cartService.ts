@@ -3,6 +3,8 @@
  * Manages shopping cart for Stripe products
  */
 
+import { trackAddToCart } from '../utils/analytics';
+
 export interface CartItem {
   id: string;
   productId: string;
@@ -66,6 +68,8 @@ class CartService {
     image: string | null;
     price: number;
   }, quantity: number = 1): Cart {
+    trackAddToCart({ productId: product.id, name: product.name, price: product.price, quantity });
+
     const cart = this.getCart();
     const existingItem = cart.items.find(item => item.productId === product.id);
 

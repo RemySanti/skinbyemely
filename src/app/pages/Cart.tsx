@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Button } from '../components/ui/button';
 import { Loader2, ShoppingCart, Trash2, Plus, Minus, Lock, Truck, ShieldCheck, Info, Mail } from 'lucide-react';
 import { cartService, Cart as CartType } from '../services/cartService';
+import { trackBeginCheckout } from '../utils/analytics';
 import { stripeService } from '../services/stripeService';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -66,6 +67,7 @@ export default function Cart() {
       const response = await stripeService.createCheckoutSession(cart.items);
       
       if (response.url) {
+        trackBeginCheckout(cart);
         window.location.href = response.url;
       } else {
         throw new Error("No checkout URL returned");
