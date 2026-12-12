@@ -112,7 +112,8 @@ export default function Home() {
       </Dialog>
 
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[90vh] flex items-center texture-grain overflow-hidden">
+      {/* Mobile: fills the first screen below the utility bar + header (7.5rem) */}
+      <section className="relative min-h-[calc(100svh-7.5rem)] md:min-h-[90vh] flex items-center texture-grain overflow-hidden">
         <motion.div
           initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
