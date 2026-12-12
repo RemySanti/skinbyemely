@@ -72,7 +72,7 @@ export default function Contact() {
                   <div className="text-[#b8956a] mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
                     {item.icon}
                   </div>
-                  <h3 className="text-xs font-medium tracking-[0.2em] text-[#b8956a] mb-4 uppercase">{item.title}</h3>
+                  <h3 className="font-sans text-xs font-medium tracking-[0.2em] text-[#b8956a] mb-4 uppercase">{item.title}</h3>
                   {item.title === 'STUDIO' ? (
                     <a
                       href={item.link}

@@ -154,7 +154,7 @@ export default function Products() {
 
                 {/* Search */}
                 <div className="hidden lg:block">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Search</h3>
+                    <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Search</h3>
                     <div className="relative">
                         <input
                             type="text"
@@ -169,7 +169,7 @@ export default function Products() {
 
                 {/* Categories (Visual Mock) */}
                 <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Category</h3>
+                    <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Category</h3>
                     <ul className="space-y-3 text-sm text-[#6b6b6b]">
                         <li>
                             <button className="hover:text-[#b8956a] transition-colors text-[#b8956a] font-medium flex items-center gap-2">
@@ -184,7 +184,7 @@ export default function Products() {
 
                 {/* Price Filter */}
                 <div>
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Price</h3>
+                    <h3 className="font-sans text-xs font-bold uppercase tracking-widest text-[#2c2c2c] mb-6">Price</h3>
                     <ul className="space-y-3 text-sm text-[#6b6b6b]">
                         {[
                             { label: 'All', value: 'all' },
@@ -317,7 +317,7 @@ export default function Products() {
 
                             {/* Info */}
                             <div className="text-center sm:text-left">
-                                <h3 className="font-serif text-lg text-[#2c2c2c] mb-1 group-hover:text-[#b8956a] transition-colors truncate">
+                                <h3 className="font-serif text-lg text-[#2c2c2c] mb-1 leading-snug sm:min-h-[3.1rem] group-hover:text-[#b8956a] transition-colors">
                                     {/* Real link so crawlers can follow it; the card's onClick handles the rest of the tile */}
                                     <Link to={`/products/${product.id}`} onClick={(e) => e.stopPropagation()}>
                                         {product.name}

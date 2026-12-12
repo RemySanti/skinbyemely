@@ -149,7 +149,7 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     <div className="flex-1 min-w-0 flex flex-col justify-between py-1">
                       <div>
                         <div className="flex justify-between items-start">
-                          <h3 className="font-serif text-[#2c2c2c] truncate pr-4">
+                          <h3 className="font-serif text-[#2c2c2c] leading-snug pr-4">
                             {item.name}
                           </h3>
                           <button

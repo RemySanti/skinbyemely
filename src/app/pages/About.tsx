@@ -231,7 +231,7 @@ export default function About() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Column */}
             <FadeInSection className="bg-white p-10 border border-[#b8956a]/10 shadow-sm text-center md:text-left">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-[#2c2c2c] mb-8 border-b border-[#b8956a]/20 pb-4 inline-block md:block">
+              <h3 className="font-sans text-sm font-bold tracking-widest uppercase text-[#2c2c2c] mb-8 border-b border-[#b8956a]/20 pb-4 inline-block md:block">
                 Get In Touch
               </h3>
               
@@ -282,7 +282,7 @@ export default function About() {
 
             {/* Hours Column */}
             <FadeInSection delay={0.2} className="bg-white p-10 border border-[#b8956a]/10 shadow-sm text-center md:text-left">
-              <h3 className="text-sm font-bold tracking-widest uppercase text-[#2c2c2c] mb-8 border-b border-[#b8956a]/20 pb-4 inline-block md:block">
+              <h3 className="font-sans text-sm font-bold tracking-widest uppercase text-[#2c2c2c] mb-8 border-b border-[#b8956a]/20 pb-4 inline-block md:block">
                 Studio Hours
               </h3>
 

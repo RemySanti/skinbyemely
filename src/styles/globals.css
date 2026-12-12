@@ -1,6 +1,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand fonts (loaded in index.html). These also drive Tailwind's font-sans / font-serif classes. */
+@theme {
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Gloock', Georgia, serif;
+}
+
 :root {
   --font-size: 16px;
   
@@ -24,7 +30,7 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-sans);
     background: #faf8f5;
     color: #2c2c2c;
     -webkit-font-smoothing: antialiased;
@@ -32,7 +38,8 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--font-serif);
+    font-synthesis-weight: none; /* Gloock only has one weight; don't fake bold */
     letter-spacing: 0.01em;
   }
 }

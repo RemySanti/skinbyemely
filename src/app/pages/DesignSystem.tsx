@@ -100,27 +100,27 @@ export default function DesignSystem() {
             
             <div className="space-y-8 p-8 bg-white rounded-lg border border-[#b8956a]/10">
               <div className="space-y-2">
-                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 1 (Cormorant Garamond)</p>
+                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 1 (Gloock)</p>
                 <h1 className="text-5xl font-serif text-[#2c2c2c]">Elegant Intentional Luxury</h1>
               </div>
               
               <div className="space-y-2">
-                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 2 (Cormorant Garamond)</p>
+                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 2 (Gloock)</p>
                 <h2 className="text-4xl font-serif text-[#2c2c2c]">Skin & Scalp Rejuvenation</h2>
               </div>
               
               <div className="space-y-2">
-                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 3 (Cormorant Garamond)</p>
+                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 3 (Gloock)</p>
                 <h3 className="text-3xl font-serif text-[#2c2c2c]">Featured Treatments</h3>
               </div>
               
               <div className="space-y-2">
-                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 4 (Inter)</p>
-                <h4 className="text-xl font-medium tracking-wide text-[#2c2c2c]">TREATMENT DETAILS</h4>
+                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Heading 4 (DM Sans)</p>
+                <h4 className="font-sans text-xl font-medium tracking-wide text-[#2c2c2c]">TREATMENT DETAILS</h4>
               </div>
 
               <div className="space-y-2">
-                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Body Text (Inter)</p>
+                <p className="text-sm text-[#6b6b6b] uppercase tracking-wider">Body Text (DM Sans)</p>
                 <p className="text-[#4a4a4a] leading-relaxed max-w-2xl">
                   Our treatments are designed to provide a luxurious experience while delivering real results. 
                   We use the finest ingredients and latest technology to ensure your skin receives the best care possible.

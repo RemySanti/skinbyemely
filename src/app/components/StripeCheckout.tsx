@@ -96,11 +96,11 @@ function CheckoutForm({ amount, onSuccess, onError, config }: CheckoutFormProps)
       <div className="space-y-4">
         {/* Contact Information & Address */}
         <div className="space-y-4">
-            <h4 className="text-sm font-medium text-[#2c2c2c]">Shipping Information</h4>
+            <h4 className="font-sans text-sm font-medium text-[#2c2c2c]">Shipping Information</h4>
             <AddressElement options={{ mode: 'shipping', allowedCountries: ['US'] }} />
         </div>
 
-        <h4 className="text-sm font-medium text-[#2c2c2c] pt-4">Payment Method</h4>
+        <h4 className="font-sans text-sm font-medium text-[#2c2c2c] pt-4">Payment Method</h4>
         <div className="min-h-[250px]">
             <PaymentElement 
                 onReady={() => {
