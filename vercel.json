@@ -8,6 +8,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/product/green-tea-citrus-cleanser-6-5oz/:rest*",
+      "destination": "/products/prod_ThT7tx1jzcEYmm",
+      "permanent": true
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
       "source": "/services/:path*",
       "destination": "https://book.squareup.com/appointments/f7dcst2ljp85dq/location/LMVSQK9C6PR4T/services?buttonTextColor=ffffff&color=000000&locale=en&referrer=so",
       "permanent": false
