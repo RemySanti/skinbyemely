@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
-import { Award, Shield, Star, Clock, ShoppingBag, Loader2 } from 'lucide-react';
+import { Award, Shield, Star, Clock, ShoppingBag, Loader2, ChevronDown } from 'lucide-react';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { useState, useEffect } from 'react';
 import scienceSophisticationImage from 'figma:asset/b66e647ec4d5cc9d4d4331ac9d43ce631d6207b8.webp';
@@ -112,8 +112,8 @@ export default function Home() {
       </Dialog>
 
       {/* Hero Section */}
-      {/* Mobile: fills the first screen below the utility bar + header (7.5rem) */}
-      <section className="relative min-h-[calc(100svh-7.5rem)] md:min-h-[90vh] flex items-center texture-grain overflow-hidden">
+      {/* Fills the first screen below the utility bar + header (7.5rem mobile, 8.5rem desktop) */}
+      <section className="relative min-h-[calc(100svh-7.5rem)] md:min-h-[calc(100svh-8.5rem)] flex items-center texture-grain overflow-hidden">
         <motion.div
           initial={{ scale: 1.05 }}
           animate={{ scale: 1 }}
@@ -143,50 +143,49 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#2c2c2c]/70 via-[#2c2c2c]/50 to-transparent" />
         </motion.div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 py-20">
-          <motion.div 
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="max-w-2xl"
-          >
-            <motion.div variants={fadeUpVariants} className="w-16 h-px bg-gradient-bronze mb-8" />
-            <motion.h1 variants={fadeUpVariants} className="text-5xl md:text-7xl text-white mb-6 leading-tight">
+        {/* Hero content: no entrance animation, so the headline and Book button show before the JS loads */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 pt-10 pb-20 md:pt-20">
+          <div className="max-w-2xl">
+            <a href="#reviews" className="inline-block mb-6" aria-label="Rated 5.0 on Google. See reviews">
+              <GoogleFiveStarVisual compact />
+            </a>
+            <h1 className="text-5xl md:text-7xl text-white mb-6 leading-tight">
               Healthy Skin First
-            </motion.h1>
-            <motion.p variants={fadeUpVariants} className="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed max-w-xl">
+            </h1>
+            <p className="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed max-w-xl">
               Results + Relaxation Always
-            </motion.p>
-            <motion.div variants={fadeUpVariants} className="flex flex-wrap gap-6">
+            </p>
+            <div className="flex flex-wrap gap-3 sm:gap-6">
               <a
                 href={SQUARE_BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button className="btn-bronze px-10 py-6 rounded hover:shadow-lg transition-all">
+                <Button className="btn-bronze px-7 sm:px-10 py-6 rounded hover:shadow-lg transition-all">
                   Book Now
                 </Button>
               </a>
               <Link to="/products">
-                <Button className="btn-outline-bronze px-10 py-6 rounded bg-white hover:shadow-lg transition-all">
+                <Button className="btn-outline-bronze px-7 sm:px-10 py-6 rounded bg-white hover:shadow-lg transition-all">
                   Shop Products
                 </Button>
               </Link>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* Google 5-star social proof, off hero so the video stays unobstructed */}
-      <section className="py-12 md:py-14 px-4 bg-[#faf8f5] border-b border-[#b8956a]/10">
-        <FadeInSection className="max-w-3xl mx-auto">
-          <GoogleFiveStarVisual />
-        </FadeInSection>
+        {/* Scroll hint */}
+        <a
+          href="#why"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 px-4 py-1 text-sm text-white whitespace-nowrap"
+        >
+          Scroll for more
+          <ChevronDown className="w-5 h-5 motion-safe:animate-bounce" aria-hidden />
+        </a>
       </section>
 
       {/* Trust Indicators */}
-      <section className="py-16 md:py-20 px-4 bg-white">
+      <section id="why" className="scroll-mt-16 py-16 md:py-20 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <motion.div 
             variants={staggerContainer}
@@ -394,7 +393,9 @@ export default function Home() {
       </section>
 
       {/* Testimonial Section */}
-      <TestimonialsSection />
+      <div id="reviews" className="scroll-mt-16">
+        <TestimonialsSection />
+      </div>
 
       {/* Location Section */}
       <section className="py-16 md:py-20 px-4 bg-white">

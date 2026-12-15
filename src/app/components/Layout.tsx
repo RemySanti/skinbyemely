@@ -54,9 +54,10 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col bg-[#faf8f5] overflow-x-hidden">
       <CartDrawer isOpen={cartDrawerOpen} onClose={() => setCartDrawerOpen(false)} />
       
+      {/* Header uses initial={false}: it must be visible before the JS loads */}
       {/* Utility Bar */}
       <motion.div 
-        initial={{ opacity: 0, y: -10 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE_LUXURY, delay: 0.1 }}
         className="bg-white border-b border-neutral-100 py-2 px-4 md:px-8"
@@ -78,7 +79,7 @@ export default function Layout() {
 
       {/* Main Header */}
       <motion.header 
-        initial={{ y: -20, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: EASE_LUXURY }}
         className={`sticky top-0 z-50 bg-[#faf8f5]/95 backdrop-blur-sm transition-all duration-500 ${
@@ -91,7 +92,7 @@ export default function Layout() {
             {/* Desktop Navigation (Left) */}
             <motion.div 
               variants={staggerContainer}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="hidden lg:flex items-center gap-8 flex-1 justify-start"
             >
@@ -136,7 +137,7 @@ export default function Layout() {
             <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30 w-auto text-center">
               <Link to="/" className="group block">
                 <motion.div 
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={false}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, ease: EASE_LUXURY }}
                 >
@@ -147,7 +148,7 @@ export default function Layout() {
 
             {/* Desktop: CTAs (Right) */}
             <motion.div 
-              initial={{ opacity: 0, x: 20 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, ease: EASE_LUXURY, delay: 0.2 }}
               className="hidden lg:flex items-center gap-8 flex-1 justify-end"
