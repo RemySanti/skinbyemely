@@ -300,8 +300,8 @@ export default function Products() {
                                     </button>
                                 </div>
                                 
-                                {/* Add to Cart Overlay (Desktop) */}
-                                <div className="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                {/* Add to Cart on hover: large screens with a mouse. Everything else gets the button below the price. */}
+                                <div className="hidden lg:[@media(hover:hover)]:block absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                                      <Button
                                         onClick={(e) => {
                                             e.stopPropagation();
@@ -328,6 +328,17 @@ export default function Products() {
                                         ${product.price?.toFixed(2)}
                                     </span>
                                 </div>
+                                <Button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        handleAddToCart(product);
+                                    }}
+                                    disabled={addingToCart === product.id}
+                                    aria-label={`Add ${product.name} to cart`}
+                                    className="lg:[@media(hover:hover)]:hidden mt-4 w-full h-11 btn-bronze text-sm"
+                                >
+                                    <span>Add to Cart</span>
+                                </Button>
                             </div>
                         </div>
                     ))}
@@ -338,18 +349,6 @@ export default function Products() {
                  <div className="py-20 text-center text-[#6b6b6b]">
                     No products found matching your criteria.
                  </div>
-            )}
-            
-            {/* Pagination Mock */}
-            {!loading && filteredProducts.length > 0 && (
-                <div className="mt-16 flex justify-end text-sm text-[#6b6b6b] gap-2">
-                    <span>Back</span>
-                    <span className="text-[#2c2c2c] font-medium">1</span>
-                    <span>2</span>
-                    <span>3</span>
-                    <span>...</span>
-                    <span>Next</span>
-                </div>
             )}
 
           </main>
