@@ -27,16 +27,13 @@ function GoogleMark({ className = 'w-6 h-6' }: { className?: string }) {
   );
 }
 
-function BronzeStars({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const starClass =
-    size === 'sm' ? 'w-3.5 h-3.5' : size === 'lg' ? 'w-6 h-6' : 'w-5 h-5';
-
+function BronzeStars() {
   return (
     <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={`${starClass} fill-[#b8956a] text-[#b8956a] drop-shadow-sm`}
+          className="w-6 h-6 fill-[#b8956a] text-[#b8956a] drop-shadow-sm"
           strokeWidth={1.5}
         />
       ))}
@@ -50,14 +47,21 @@ interface GoogleFiveStarVisualProps {
 }
 
 export function GoogleFiveStarVisual({ compact = false, className = '' }: GoogleFiveStarVisualProps) {
+  // Frosted-glass badge for use over photos or video
   if (compact) {
     return (
       <div
-        className={`inline-flex items-center gap-3 rounded-full border border-[#b8956a]/25 bg-white px-4 py-2 shadow-sm ${className}`}
+        className={`inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 backdrop-blur-md px-5 py-2.5 text-white ${className}`}
       >
         <GoogleMark className="w-4 h-4" />
-        <BronzeStars size="sm" />
-        <span className="text-sm font-serif text-[#2c2c2c]">5.0</span>
+        <span className="font-serif text-lg leading-none">5.0</span>
+        <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} className="w-3 h-3 fill-[#e6cf9f] text-[#e6cf9f]" strokeWidth={1} />
+          ))}
+        </div>
+        <span className="h-4 w-px bg-white/30" aria-hidden />
+        <span className="text-[11px] uppercase tracking-[0.2em]">Reviews</span>
       </div>
     );
   }
@@ -82,7 +86,7 @@ export function GoogleFiveStarVisual({ compact = false, className = '' }: Google
         <div className="w-12 h-px bg-gradient-bronze mx-auto mb-6" />
 
         <div className="flex flex-col items-center gap-4 mb-6">
-          <BronzeStars size="lg" />
+          <BronzeStars />
           <div className="flex items-baseline justify-center gap-2">
             <span className="text-5xl md:text-6xl font-serif text-[#2c2c2c] leading-none">
               5.0
