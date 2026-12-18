@@ -30,7 +30,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:page(cart|order-success|owner-dashboard|square-setup|square-service-ids|square-product-ids|product-catalog|quick-products|stripe-migration|design-system)",
+      "source": "/:page(cart|order-success|owner-dashboard|square-setup|square-service-ids|square-product-ids|product-catalog|quick-products|design-system)",
       "destination": "/app-shell"
     },
     {
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "source": "/:page(cart|order-success|owner-dashboard|square-setup|square-service-ids|square-product-ids|product-catalog|quick-products|stripe-migration|design-system|app-shell)",
+      "source": "/:page(cart|order-success|owner-dashboard|square-setup|square-service-ids|square-product-ids|product-catalog|quick-products|design-system|app-shell)",
       "headers": [
         {
           "key": "X-Robots-Tag",

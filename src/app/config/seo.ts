@@ -44,7 +44,6 @@ const PRIVATE_PAGES: Record<string, PageSeo> = {
   '/square-product-ids': { title: 'Square Product IDs | Skin by Emely', description: DEFAULT_DESCRIPTION, noindex: true },
   '/product-catalog': { title: 'Product Catalog | Skin by Emely', description: DEFAULT_DESCRIPTION, noindex: true },
   '/quick-products': { title: 'Quick Products | Skin by Emely', description: DEFAULT_DESCRIPTION, noindex: true },
-  '/stripe-migration': { title: 'Stripe Migration | Skin by Emely', description: DEFAULT_DESCRIPTION, noindex: true },
   '/design-system': { title: 'Design System | Skin by Emely', description: DEFAULT_DESCRIPTION, noindex: true },
 };
 

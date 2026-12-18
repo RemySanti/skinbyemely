@@ -21,7 +21,6 @@ const SquareServiceIDs = lazy(() => import('./pages/SquareServiceIDs'));
 const SquareProductIDs = lazy(() => import('./pages/SquareProductIDs'));
 const ProductCatalog = lazy(() => import('./pages/ProductCatalog'));
 const QuickProductList = lazy(() => import('./pages/QuickProductList'));
-const StripeMigration = lazy(() => import('./pages/StripeMigration'));
 const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
 const DesignSystem = lazy(() => import('./pages/DesignSystem'));
 
@@ -59,7 +58,6 @@ function App() {
           <Route path="square-product-ids" element={internal(<SquareProductIDs />)} />
           <Route path="product-catalog" element={internal(<ProductCatalog />)} />
           <Route path="quick-products" element={internal(<QuickProductList />)} />
-          <Route path="stripe-migration" element={internal(<StripeMigration />)} />
           <Route path="owner-dashboard" element={internal(<OwnerDashboard />)} />
           <Route path="design-system" element={internal(<DesignSystem />)} />
           <Route path="*" element={<NotFound />} />

@@ -27,120 +27,6 @@ app.get("/make-server-fd83a735/health", (c) => {
   return c.json({ status: "ok", configured: hasKey });
 });
 
-// --- STRIPE MIGRATION ---
-
-app.post("/make-server-fd83a735/stripe-migrate", async (c) => {
-  try {
-    const { items, secretKey: bodyKey } = await c.req.json();
-    
-    let secretKey = bodyKey || Deno.env.get("STRIPE_SECRET_KEY");
-
-    if (!secretKey) {
-      console.error("Missing Stripe Secret Key");
-      return c.json({ error: "Stripe Secret Key is required. Please set STRIPE_SECRET_KEY in Supabase Edge Function secrets." }, 400);
-    }
-    
-    secretKey = secretKey.trim();
-
-    if (!items || !Array.isArray(items)) {
-        return c.json({ error: "Invalid items data. Expected an array." }, 400);
-    }
-
-    console.log(`Starting migration for ${items.length} items`);
-
-    const stripe = new Stripe(secretKey, {
-      apiVersion: '2023-10-16',
-    });
-
-    const results = [];
-    const errors = [];
-
-    for (const item of items) {
-      try {
-        // 1. Create Product
-        // Square 'item_data' structure vs clean 'SquareProduct' structure.
-        // We assume we are receiving the clean 'SquareProduct' structure from our service or the raw one?
-        // Let's handle the raw one from square-products-data.ts if possible, or the processed one.
-        // We'll assume the frontend sends the processed one: { name, description, price, images, ... }
-        
-        const name = item.name || item.item_data?.name;
-        const description = item.description || item.item_data?.description;
-        // Support direct image URLs (from manual entry) or Square image IDs
-        const images = item.images || (item.imageUrl ? [item.imageUrl] : []) || item.image_ids || item.item_data?.image_ids || [];
-        
-        // Handle Price
-        let amount = 0;
-        let currency = 'usd';
-
-        if (item.price) {
-            amount = Math.round(item.price * 100);
-            currency = item.currency || 'usd';
-        } else if (item.item_data?.variations?.[0]?.item_variation_data?.price_money) {
-            amount = item.item_data.variations[0].item_variation_data.price_money.amount;
-            currency = item.item_data.variations[0].item_variation_data.price_money.currency;
-        }
-
-        const product = await stripe.products.create({
-          name: name,
-          description: description ? description.replace(/<[^>]*>?/gm, '') : undefined, // Strip HTML
-          images: images,
-          metadata: {
-            source_id: item.id,
-            category: item.category || item.item_data?.category_id,
-            seo_title: item.item_data?.seo_title,
-            seo_description: item.item_data?.seo_description?.substring(0, 500),
-            permalink: item.item_data?.permalink,
-            gtin: item.item_data?.gtin,
-            item_type: item.item_data?.item_type,
-            visibility: item.item_data?.visibility,
-            weight: item.item_data?.weight,
-            shipping_enabled: item.item_data?.shipping_enabled,
-          }
-        });
-
-        // 2. Create Price
-        if (amount > 0) {
-            const price = await stripe.prices.create({
-              product: product.id,
-              unit_amount: amount,
-              currency: currency.toLowerCase(),
-            });
-
-            results.push({
-              squareId: item.id,
-              stripeProductId: product.id,
-              stripePriceId: price.id,
-              name: product.name
-            });
-        } else {
-            // Product without price (e.g. variable priced?)
-             results.push({
-              squareId: item.id,
-              stripeProductId: product.id,
-              stripePriceId: 'no-price',
-              name: product.name
-            });
-        }
-
-      } catch (err) {
-        console.error(`Error migrating item ${item.id}:`, err);
-        errors.push({ id: item.id, error: err.message });
-      }
-    }
-
-    return c.json({ 
-      success: true, 
-      migrated: results.length, 
-      results,
-      errors 
-    });
-
-  } catch (error) {
-    console.error("Migration fatal error:", error);
-    return c.json({ error: error.message }, 500);
-  }
-});
-
 // --- STRIPE PAYMENT INTENT ---
 
 app.post("/make-server-fd83a735/stripe-create-payment-intent", async (c) => {
@@ -555,7 +441,7 @@ app.get("/make-server-fd83a735/square-services", async (c) => {
 app.post("/make-server-fd83a735/square-services-refresh", async (c) => {
   try {
     const body = await c.req.json().catch(() => ({}));
-    const accessToken = body.accessToken;
+    const accessToken = body.accessToken || Deno.env.get("SQUARE_ACCESS_TOKEN");
 
     if (!accessToken) {
       return c.json({ error: "Square Access Token is required in request body" }, 400);

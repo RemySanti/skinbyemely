@@ -13,7 +13,7 @@ const DIST = path.join(ROOT, 'dist');
 const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 const SUPABASE_INFO = path.join(ROOT, 'src', 'app', 'utils', 'supabase', 'info.tsx');
 
-const { render, PUBLIC_PAGES, SITE_URL } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, isShopProduct, PUBLIC_PAGES, SITE_URL } = await import(pathToFileURL(SSR_ENTRY).href);
 
 /** Same endpoint the shop uses in the browser; a failure skips product pages rather than the deploy. */
 async function fetchProducts() {
@@ -27,7 +27,7 @@ async function fetchProducts() {
     );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    return Array.isArray(data.products) ? data.products : null;
+    return Array.isArray(data.products) ? data.products.filter(isShopProduct) : null;
   } catch (err) {
     console.warn(`[prerender] Could not fetch products (${err.message}); product pages will render in the browser only.`);
     return null;
@@ -86,7 +86,6 @@ Disallow: /square-service-ids
 Disallow: /square-product-ids
 Disallow: /product-catalog
 Disallow: /quick-products
-Disallow: /stripe-migration
 Disallow: /design-system
 
 Sitemap: ${SITE_URL}/sitemap.xml

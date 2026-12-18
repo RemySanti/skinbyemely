@@ -55,7 +55,7 @@ plugins: [
 
 3. Set your Stripe secret key in `.env`:
 ```
-STRIPE_SECRET_KEY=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
+STRIPE_SECRET_KEY=your_stripe_secret_key
 ```
 
 ### 3. Configure Frontend

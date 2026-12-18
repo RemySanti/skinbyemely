@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { ArrowRight, CreditCard, RefreshCw, CheckCircle2, Layout, Save, ShoppingBag, Type } from 'lucide-react';
+import { ArrowRight, RefreshCw, CheckCircle2, Layout, Save, ShoppingBag, Type } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { stripeService } from '../services/stripeService';
 import { catalogService } from '../services/squareService';
@@ -25,7 +25,7 @@ import { Label } from '../components/ui/label';
 export default function OwnerDashboard() {
   const { refreshBranding } = useBranding();
   const [refreshing, setRefreshing] = useState(false);
-  const [refreshSuccess, setRefreshSuccess] = useState(false);
+  const [refreshResult, setRefreshResult] = useState<{ count: number; hidden: string[] } | null>(null);
   const [refreshError, setRefreshError] = useState<string | null>(null);
 
   const [squareRefreshing, setSquareRefreshing] = useState(false);
@@ -139,18 +139,11 @@ export default function OwnerDashboard() {
 
   const handleRefreshCache = async () => {
     setRefreshing(true);
-    setRefreshSuccess(false);
+    setRefreshResult(null);
     setRefreshError(null);
     
     try {
-      const result = await stripeService.refreshProductCache();
-      console.log('Cache refresh result:', result);
-      setRefreshSuccess(true);
-      
-      // Auto-hide success message after 5 seconds
-      setTimeout(() => {
-        setRefreshSuccess(false);
-      }, 5000);
+      setRefreshResult(await stripeService.refreshProductCache());
     } catch (err: any) {
       console.error('Cache refresh error:', err);
       setRefreshError(err.message || 'Failed to refresh cache');
@@ -216,6 +209,62 @@ export default function OwnerDashboard() {
         <div className="mb-8">
           <GoogleFiveStarVisual />
         </div>
+
+        {/* Refresh Stripe Cache Section */}
+        <Card className="mb-6 border-[#b8956a]/20">
+          <CardHeader>
+            <CardTitle className="text-xl font-serif text-[#2c2c2c] flex items-center gap-2">
+              <RefreshCw className="w-5 h-5 text-[#b8956a]" />
+              Update Shop from Stripe
+            </CardTitle>
+            <CardDescription>
+              Changed a price, photo or product in Stripe? Press this to show it in your shop.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {refreshResult && (
+              <Alert className="bg-green-50 border-green-200">
+                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                <AlertTitle className="text-green-800">Success!</AlertTitle>
+                <AlertDescription className="text-green-700">
+                  Your shop now shows {refreshResult.count} products with the latest prices and photos.
+                  {refreshResult.hidden.length > 0 && (
+                    <span className="block mt-2">
+                      Not shown because they have no photo in Stripe: {refreshResult.hidden.join(', ')}.
+                    </span>
+                  )}
+                </AlertDescription>
+              </Alert>
+            )}
+            
+            {refreshError && (
+              <Alert className="bg-red-50 border-red-200">
+                <AlertTitle className="text-red-800">Error</AlertTitle>
+                <AlertDescription className="text-red-700">
+                  {refreshError}
+                </AlertDescription>
+              </Alert>
+            )}
+
+            <Button 
+              onClick={handleRefreshCache}
+              disabled={refreshing}
+              className="w-full btn-bronze"
+            >
+              {refreshing ? (
+                <>
+                  <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                  Updating...
+                </>
+              ) : (
+                <>
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Update Shop Now
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
 
         {/* Logo typography picker */}
         <Card className="mb-6 border-[#b8956a]/20">
@@ -552,57 +601,6 @@ export default function OwnerDashboard() {
           </CardContent>
         </Card>
 
-        {/* Refresh Stripe Cache Section */}
-        <Card className="mb-6 border-[#b8956a]/20">
-          <CardHeader>
-            <CardTitle className="text-xl font-serif text-[#2c2c2c] flex items-center gap-2">
-              <RefreshCw className="w-5 h-5 text-[#b8956a]" />
-              Refresh Product Cache
-            </CardTitle>
-            <CardDescription>
-              Fetch the latest products and images from Stripe. Use this after adding or updating products in your Stripe dashboard.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {refreshSuccess && (
-              <Alert className="bg-green-50 border-green-200">
-                <CheckCircle2 className="h-4 w-4 text-green-600" />
-                <AlertTitle className="text-green-800">Success!</AlertTitle>
-                <AlertDescription className="text-green-700">
-                  Product cache refreshed successfully. Your shop will now display the latest products and images.
-                </AlertDescription>
-              </Alert>
-            )}
-            
-            {refreshError && (
-              <Alert className="bg-red-50 border-red-200">
-                <AlertTitle className="text-red-800">Error</AlertTitle>
-                <AlertDescription className="text-red-700">
-                  {refreshError}
-                </AlertDescription>
-              </Alert>
-            )}
-
-            <Button 
-              onClick={handleRefreshCache}
-              disabled={refreshing}
-              className="w-full btn-bronze"
-            >
-              {refreshing ? (
-                <>
-                  <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
-                  Refreshing...
-                </>
-              ) : (
-                <>
-                  <RefreshCw className="w-4 h-4 mr-2" />
-                  Refresh Products & Images
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
-
         {/* Refresh Service Cache Section */}
         <Card className="mb-6 border-[#b8956a]/20">
           <CardHeader>
@@ -657,27 +655,6 @@ export default function OwnerDashboard() {
         </Card>
 
         <div className="grid md:grid-cols-2 gap-6">
-          <Link to="/stripe-migration" className="block group">
-            <Card className="h-full hover:shadow-lg transition-all border-[#b8956a]/20 group-hover:border-[#b8956a]">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-bronze rounded flex items-center justify-center mb-4 text-white">
-                  <CreditCard className="w-6 h-6" />
-                </div>
-                <CardTitle className="text-xl font-serif text-[#2c2c2c] group-hover:text-[#b8956a] transition-colors">
-                  Stripe Migration
-                </CardTitle>
-                <CardDescription>
-                  Transfer product catalog from Square/Local data to Stripe and configure payment settings.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="text-sm font-medium text-[#b8956a] flex items-center">
-                  Go to Migration Tool <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
           <Link to="/design-system" className="block group">
             <Card className="h-full hover:shadow-lg transition-all border-[#b8956a]/20 group-hover:border-[#b8956a]">
               <CardHeader>

@@ -121,16 +121,14 @@ When user clicks "Proceed to Checkout":
 
 ### 1. Add Products to Stripe
 
-Use the Stripe Dashboard or Migration Tool:
-- Go to `/stripe-migration`
-- Upload products from Square or manually
-- Products are created in Stripe with prices
+Use the Stripe Dashboard:
+- Add the product with a price and a photo
 
 ### 2. Refresh Product Cache
 
 After adding products in Stripe:
 - Go to `/owner-dashboard`
-- Click "Refresh Product Cache"
+- Click "Update Shop Now"
 - This fetches all products from Stripe and caches them
 
 ### 3. Products Will Appear

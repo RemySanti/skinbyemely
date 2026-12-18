@@ -5,6 +5,7 @@ import App from "./app/App.tsx";
 import { stripeService, type StripeProduct } from "./app/services/stripeService";
 
 export { PUBLIC_PAGES, SITE_URL } from "./app/config/seo";
+export { isShopProduct } from "./app/services/stripeService";
 
 /** Render one route to HTML for scripts/prerender.mjs. */
 export function render(url: string, products: StripeProduct[] | null) {
